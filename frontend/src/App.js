@@ -1,9 +1,12 @@
 import React, { useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './assets/styles.css';
+import './assets/neumorphic-styles.css';
 
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import AuthContext from './context/AuthContext';
+import { useTheme } from './context/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
 import AIAssistant from './components/AIAssistant';
@@ -19,9 +22,15 @@ import Login from './pages/Login.jsx';
 // This sub-component is used to access the AuthContext from within the Router
 const AppContent = () => {
   const { token } = useContext(AuthContext);
+  const { theme } = useTheme();
+
+  // Apply theme to document
+  React.useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   return (
-    <div className="App">
+    <div className="App" data-theme={theme}>
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<LandingPage />} />
@@ -39,7 +48,7 @@ const AppContent = () => {
         </Route>
       </Routes>
       
-      {token && <AIAssistant />}
+      {/* AI Assistant is now only shown in DailyTasks component */}
     </div>
   );
 };
@@ -48,9 +57,11 @@ const AppContent = () => {
 function App() {
   return (
     <Router> {/* <-- Router is the outermost component */}
-      <AuthProvider> {/* <-- Provider is inside the Router */}
-        <AppContent />
-      </AuthProvider>
+      <ThemeProvider> {/* <-- Theme Provider wraps everything */}
+        <AuthProvider> {/* <-- Provider is inside the Router */}
+          <AppContent />
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   );
 }

@@ -55,12 +55,13 @@ const Dashboard = () => {
       <main className="dashboard-main-content">
         <Header title="Dashboard" />
         <div className="dashboard-widgets-grid">
-          <div className="widget-span-2">
-            {/* WeeklyProgressChart can be made dynamic in a similar way if needed */}
-            <WeeklyProgressChart /> 
+          <div className="glass-card widget-span-2">
+            <WeeklyProgressChart weeklyData={stats?.weeklyProgress} /> 
           </div>
-          <TaskSummary summary={stats?.taskSummary} />
-          <div className="widget-span-3">
+          <div className="glass-card">
+            <TaskSummary summary={stats?.taskSummary} />
+          </div>
+          <div className="glass-card widget-span-3">
             <SubjectProgress subjects={stats?.subjectProgress} />
           </div>
         </div>

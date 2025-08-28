@@ -18,7 +18,7 @@ const Login = () => {
     const navigate = useNavigate();
     const { loginAction } = useContext(AuthContext);
 
-    // Gmail validation function
+    // Enhanced validation functions
     const isValidGmail = (email) => {
         const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
         return gmailRegex.test(email);
@@ -28,9 +28,24 @@ const Login = () => {
         e.preventDefault();
         setError(null);
 
-        // Check Gmail validation
+        // Enhanced validation
+        if (!email.trim()) {
+            setError('Email is required.');
+            return;
+        }
+
         if (!isValidGmail(email)) {
             setError('Only valid Gmail addresses are allowed.');
+            return;
+        }
+
+        if (!password.trim()) {
+            setError('Password is required.');
+            return;
+        }
+
+        if (password.length < 6) {
+            setError('Password must be at least 6 characters long.');
             return;
         }
 

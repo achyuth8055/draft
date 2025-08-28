@@ -20,19 +20,41 @@ const SignUp = () => {
     const { loginAction } = useContext(AuthContext);
     const navigate = useNavigate();
 
-    // Gmail validation function
+    // Enhanced validation functions
     const isValidGmail = (email) => {
         const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
         return gmailRegex.test(email);
+    };
+
+    const isValidPassword = (password) => {
+        // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+        return passwordRegex.test(password);
+    };
+
+    const isValidName = (name) => {
+        // At least 2 characters, only letters and spaces
+        const nameRegex = /^[a-zA-Z\s]{2,50}$/;
+        return nameRegex.test(name.trim());
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError(null);
 
-        // Check Gmail validation
+        // Comprehensive validation
+        if (!isValidName(name)) {
+            setError('Name must be 2-50 characters long and contain only letters and spaces.');
+            return;
+        }
+
         if (!isValidGmail(email)) {
             setError('Only valid Gmail addresses are allowed.');
+            return;
+        }
+
+        if (!isValidPassword(password)) {
+            setError('Password must be at least 8 characters with uppercase, lowercase, and number.');
             return;
         }
 

@@ -35,6 +35,7 @@ const studyPlanRoutes = require('./routes/studyPlanRoutes');
 const studyGroupRoutes = require('./routes/studyGroupRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes'); // This will now work
 const aiRoutes = require('./routes/aiRoutes');
+const deadlineRoutes = require('./routes/deadlineRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
@@ -43,6 +44,7 @@ app.use('/api/groups', studyGroupRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/deadlines', deadlineRoutes);
 // Start the Server
 
 app.listen(PORT, () => {
